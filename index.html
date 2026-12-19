@@ -1,0 +1,1211 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="Jyothsna Darla — aspiring software engineer based in Bengaluru, India.">
+  <title>Jyothsna Darla — Software Engineer</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f3ef;
+      --surface: rgba(255,255,255,.78);
+      --surface-solid: #fff;
+      --ink: #1d2430;
+      --muted: #697384;
+      --line: rgba(30,42,60,.11);
+      --accent: #3568d4;
+      --accent-soft: rgba(53,104,212,.11);
+      --shadow: 0 24px 70px rgba(28,38,55,.10), 0 3px 12px rgba(28,38,55,.04);
+      --radius: 25px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #15191f;
+      --surface: rgba(31,37,46,.82);
+      --surface-solid: #202630;
+      --ink: #eef2f7;
+      --muted: #a2adbb;
+      --line: rgba(226,235,246,.12);
+      --accent-soft: rgba(120,158,255,.15);
+      --shadow: 0 24px 70px rgba(0,0,0,.30), 0 3px 12px rgba(0,0,0,.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-width: 320px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 42px 22px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 32rem),
+        radial-gradient(ellipse at 90% 90%, rgba(132,150,174,.10), transparent 28rem),
+        var(--page);
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(100%, 1000px);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 4px 22px;
+    }
+
+    .wordmark {
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-button {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform .2s, border-color .2s;
+      backdrop-filter: blur(14px);
+    }
+
+    .theme-button:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .theme-button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .profile-card {
+      position: relative;
+      overflow: visible;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .card-inner {
+      padding: clamp(25px, 5vw, 54px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 17px 0 7px;
+      font-size: clamp(2.45rem, 6.5vw, 4.6rem);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 760;
+    }
+
+    .role {
+      margin: 0;
+      color: var(--accent);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 650;
+      letter-spacing: -.02em;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 22px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-solid);
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #27ae72;
+      box-shadow: 0 0 0 0 rgba(39,174,114,.4);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(39,174,114,.36); }
+      70% { box-shadow: 0 0 0 7px rgba(39,174,114,0); }
+      100% { box-shadow: 0 0 0 0 rgba(39,174,114,0); }
+    }
+
+    .profile-photo {
+      display: block;
+      width: 116px;
+      height: 116px;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center 30%;
+      border-radius: 27px;
+      border: 1px solid color-mix(in srgb, var(--accent) 23%, var(--line));
+      box-shadow: 0 8px 24px rgba(28,38,55,.14);
+      background: var(--surface-solid);
+    }
+
+    .rule {
+      height: 1px;
+      background: var(--line);
+      margin: 34px 0;
+    }
+
+    .section-label {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: .69rem;
+      letter-spacing: .16em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(.96rem, 1.7vw, 1.07rem);
+      line-height: 1.85;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .detail {
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: color-mix(in srgb, var(--surface-solid) 56%, transparent);
+      min-width: 0;
+    }
+
+    .detail span {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: .68rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      font-weight: 750;
+    }
+
+    .detail strong {
+      display: block;
+      font-size: .88rem;
+      line-height: 1.45;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .skill {
+      position: relative;
+      min-height: 95px;
+      padding: 17px 18px;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-solid);
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+
+    .skill:hover, .skill[aria-expanded="true"] {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .skill .skill-name {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 750;
+      letter-spacing: -.035em;
+    }
+
+    .skill .skill-hint {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .73rem;
+    }
+
+    .skill-detail {
+      display: none;
+      margin-top: 13px;
+      padding: 15px 17px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: var(--accent-soft);
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.65;
+    }
+
+    .skill-detail.visible {
+      display: block;
+      animation: reveal .2s ease both;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .skill-detail strong { color: var(--ink); }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tech {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--surface-solid) 55%, transparent);
+      font-size: .77rem;
+      font-weight: 600;
+    }
+
+    .project-toggle, .action-primary, .action-secondary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 17px;
+      border-radius: 12px;
+      font-size: .83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s, background .2s, border-color .2s, color .2s;
+    }
+
+    .project-toggle, .action-primary {
+      color: white;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .project-toggle:hover, .action-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .action-secondary {
+      border: 1px solid var(--line);
+      background: var(--surface-solid);
+      color: var(--ink);
+    }
+
+    .action-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-solid);
+    }
+
+    .project-panel.open {
+      display: block;
+      animation: reveal .22s ease both;
+    }
+
+    .project-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-heading h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: -.025em;
+    }
+
+    .project-panel p {
+      max-width: 700px;
+      margin: 12px 0 14px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .project-tags span {
+      padding: 6px 9px;
+      border-radius: 7px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-actions, .socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 650;
+      transition: color .2s, background .2s, transform .2s;
+    }
+
+    .social-link:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .accent-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accent-row .section-label { margin: 0 4px 0 0; }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      cursor: pointer;
+      outline-offset: 3px;
+    }
+
+    .swatch[aria-pressed="true"] {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .swatch[data-accent="blue"] { background: #3568d4; }
+    .swatch[data-accent="emerald"] { background: #16866b; }
+    .swatch[data-accent="purple"] { background: #8054c7; }
+    .swatch[data-accent="orange"] { background: #d97732; }
+
+    .bottomline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 20px 5px 0;
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .qr-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-size: .83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, color .2s;
+    }
+
+    .qr-button:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .qr-dialog {
+      width: min(92vw, 390px);
+      max-width: 390px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 25px;
+      color: var(--ink);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow);
+    }
+
+    .qr-dialog::backdrop {
+      background: rgba(12,17,25,.62);
+      backdrop-filter: blur(5px);
+    }
+
+    .qr-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .qr-dialog h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -.03em;
+    }
+
+    .qr-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .qr-image-wrap {
+      display: grid;
+      place-items: center;
+      margin: 20px auto 14px;
+      padding: 12px;
+      width: min(100%, 286px);
+      aspect-ratio: 1;
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .qr-image-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .qr-dialog p {
+      color: var(--muted);
+      text-align: center;
+      font-size: .85rem;
+      line-height: 1.6;
+    }
+
+    .qr-link {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 5;
+      transform: translate(-50%, 12px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-solid);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      font-size: .82rem;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 22px 13px; }
+      .topbar { margin: 0 2px 14px; }
+      .card-inner { padding: 25px 21px; }
+      .hero { grid-template-columns: 1fr auto; gap: 12px; }
+      .profile-photo { width: 76px; height: 76px; border-radius: 20px; }
+      .details { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill { min-height: 76px; }
+      .rule { margin: 26px 0; }
+      .footer { align-items: flex-start; flex-direction: column; }
+      .contact-actions { width: 100%; }
+      .contact-actions > * { flex: 1; }
+    }
+
+    @media (max-width: 390px) {
+      .profile-photo { width: 60px; height: 60px; border-radius: 16px; }
+      h1 { font-size: 2.25rem; }
+      .availability { font-size: .7rem; }
+      .details { gap: 8px; }
+      .detail { padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+
+    <header class="topbar">
+      <div class="wordmark">JD / Profile</div>
+
+      <div class="top-actions">
+        <span class="wordmark" aria-hidden="true">2026 · Bengaluru</span>
+
+        <button class="theme-button" id="themeToggle" type="button"
+          aria-label="Switch to dark mode" title="Toggle light and dark mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <article class="profile-card" aria-labelledby="profile-name">
+      <div class="card-inner">
+
+        <section class="hero">
+          <div>
+            <div class="eyebrow">Personal profile · Software engineering</div>
+
+            <h1 id="profile-name">
+              Jyothsna<br>Darla<span style="color:var(--accent)">.</span>
+            </h1>
+
+            <p class="role">Aspiring Software Engineer</p>
+
+            <div class="availability">
+              <span class="pulse" aria-hidden="true"></span>
+              Open to Software Engineering Opportunities
+            </div>
+          </div>
+
+          <!-- Your profile picture -->
+          <img class="profile-photo"
+            src="profile-photo.webp"
+            alt="Jyothsna Darla profile picture"
+            width="116" height="116">
+        </section>
+
+        <div class="rule"></div>
+
+        <section aria-labelledby="about-label">
+          <h2 class="section-label" id="about-label">A little about me</h2>
+
+          <p class="intro">
+            I am a Computer Science graduate with a strong foundation in
+            Python, Java, SQL and backend development. Through internships
+            and hands-on projects, I have gained practical experience
+            developing applications, working with databases, building REST
+            APIs and solving programming problems. I enjoy learning new
+            technologies and turning ideas into functional software
+            solutions. I am currently looking for an opportunity to begin
+            my career as a Software Engineer.
+          </p>
+
+          <div class="details" aria-label="Education and location">
+            <div class="detail">
+              <span>Based in</span>
+              <strong>Bengaluru, India</strong>
+            </div>
+
+            <div class="detail">
+              <span>Education</span>
+              <strong>B.Tech · CSE</strong>
+            </div>
+
+            <div class="detail">
+              <span>College</span>
+              <strong>Sri Vasavi Engineering College</strong>
+            </div>
+
+            <div class="detail">
+              <span>Graduation · CGPA</span>
+              <strong>2026 · 8.5/10</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="rule"></div>
+
+        <section aria-labelledby="skills-label">
+          <h2 class="section-label" id="skills-label">Core technologies</h2>
+
+          <div class="skill-grid">
+            <button class="skill" type="button"
+              aria-expanded="false" aria-controls="skill-detail"
+              data-skill="python">
+              <span class="skill-name">Python</span>
+              <span class="skill-hint">Machine learning · Flask · Backend</span>
+            </button>
+
+            <button class="skill" type="button"
+              aria-expanded="false" aria-controls="skill-detail"
+              data-skill="java">
+              <span class="skill-name">Java</span>
+              <span class="skill-hint">JDBC · Spring Boot · Applications</span>
+            </button>
+
+            <button class="skill" type="button"
+              aria-expanded="false" aria-controls="skill-detail"
+              data-skill="sql">
+              <span class="skill-name">SQL / MySQL</span>
+              <span class="skill-hint">Queries · CRUD · Data storage</span>
+            </button>
+          </div>
+
+          <div class="skill-detail" id="skill-detail"
+            role="status" aria-live="polite"></div>
+        </section>
+
+        <div class="rule"></div>
+
+        <section aria-labelledby="stack-label">
+          <h2 class="section-label" id="stack-label">Also working with</h2>
+
+          <div class="tech-list">
+            <span class="tech">Spring Boot</span>
+            <span class="tech">Django</span>
+            <span class="tech">Flask</span>
+            <span class="tech">REST APIs</span>
+            <span class="tech">JDBC</span>
+            <span class="tech">MySQL</span>
+            <span class="tech">SQLite</span>
+            <span class="tech">Git &amp; GitHub</span>
+            <span class="tech">Data Structures &amp; Algorithms</span>
+          </div>
+        </section>
+
+        <div class="rule"></div>
+
+        <section aria-labelledby="project-label">
+          <h2 class="section-label" id="project-label">Selected work</h2>
+
+          <button class="project-toggle" id="projectToggle"
+            type="button" aria-expanded="false"
+            aria-controls="projectPanel">
+            <span>View Featured Project</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+
+          <div class="project-panel" id="projectPanel" hidden>
+            <div class="project-heading">
+              <h3>URL Shortener</h3>
+              <span class="section-label" style="margin:0">
+                Featured project
+              </span>
+            </div>
+
+            <p>
+              Developed a Java-based URL shortening application using
+              JDBC and MySQL, with basic JUnit testing.
+            </p>
+
+            <div class="project-tags">
+              <span>Java</span>
+              <span>JDBC</span>
+              <span>MySQL</span>
+              <span>JUnit</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="rule"></div>
+
+        <footer class="footer">
+          <div>
+            <h2 class="section-label">Get in touch</h2>
+
+            <div class="contact-actions">
+              <button class="action-primary" id="copyEmail" type="button">
+                Copy Email <span aria-hidden="true">↗</span>
+              </button>
+
+              <button class="action-secondary" id="downloadVcard" type="button">
+                Download Contact <span aria-hidden="true">↓</span>
+              </button>
+
+              <button class="qr-button" id="openQr" type="button"
+                aria-haspopup="dialog">
+                LinkedIn QR <span aria-hidden="true">▦</span>
+              </button>
+            </div>
+          </div>
+
+          <nav class="socials" aria-label="Social profiles">
+            <a class="social-link"
+              href="https://github.com/JyothsnaDarla"
+              target="_blank" rel="noopener noreferrer"
+              aria-label="Visit Jyothsna Darla on GitHub">
+              GitHub
+            </a>
+
+            <a class="social-link"
+              href="https://www.linkedin.com/in/jyothsna-darla/"
+              target="_blank" rel="noopener noreferrer"
+              aria-label="Visit Jyothsna Darla on LinkedIn">
+              LinkedIn
+            </a>
+          </nav>
+        </footer>
+
+        <div class="rule" style="margin-bottom:22px"></div>
+
+        <div class="accent-row" aria-label="Choose accent color">
+          <span class="section-label">Accent</span>
+
+          <button class="swatch" type="button"
+            data-accent="blue" aria-label="Blue accent"
+            aria-pressed="true"></button>
+
+          <button class="swatch" type="button"
+            data-accent="emerald" aria-label="Emerald accent"
+            aria-pressed="false"></button>
+
+          <button class="swatch" type="button"
+            data-accent="purple" aria-label="Purple accent"
+            aria-pressed="false"></button>
+
+          <button class="swatch" type="button"
+            data-accent="orange" aria-label="Orange accent"
+            aria-pressed="false"></button>
+        </div>
+
+      </div>
+    </article>
+
+    <div class="bottomline">
+      <span>Jyothsna Darla · Aspiring Software Engineer</span>
+      <span>Thoughtful code. Practical solutions.</span>
+    </div>
+  </main>
+
+  <!-- LinkedIn QR popup -->
+  <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
+    <div class="qr-dialog-head">
+      <h2 id="qrTitle">Connect on LinkedIn</h2>
+
+      <button class="qr-close" id="closeQr" type="button"
+        aria-label="Close QR code">×</button>
+    </div>
+
+    <div class="qr-image-wrap">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&amp;data=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fjyothsna-darla%2F"
+        alt="QR code linking to Jyothsna Darla on LinkedIn"
+        width="260" height="260">
+    </div>
+
+    <p>Scan this code with your phone camera to open Jyothsna's LinkedIn profile.</p>
+
+    <a class="qr-link"
+      href="https://www.linkedin.com/in/jyothsna-darla/"
+      target="_blank" rel="noopener noreferrer">
+      Open LinkedIn profile ↗
+    </a>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const toast = document.getElementById("toast");
+
+      let toastTimer;
+
+      const accents = {
+        blue: "#3568d4",
+        emerald: "#16866b",
+        purple: "#8054c7",
+        orange: "#d97732"
+      };
+
+      const skillInfo = {
+        python:
+          "<strong>Python</strong> — Used in machine learning projects, Flask applications, data processing and backend development.",
+
+        java:
+          "<strong>Java</strong> — Used to develop the URL Shortener with JDBC and MySQL, and a Food Ordering application with Spring Boot.",
+
+        sql:
+          "<strong>SQL / MySQL</strong> — Used for database queries, CRUD operations, relational database management and application data storage."
+      };
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        window.clearTimeout(toastTimer);
+
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2400);
+      }
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+
+        try {
+          localStorage.setItem("jd-theme", theme);
+        } catch (error) {
+          // Storage may be disabled.
+        }
+
+        const dark = theme === "dark";
+
+        themeToggle.setAttribute(
+          "aria-label",
+          dark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        themeIcon.innerHTML = dark
+          ? '<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z"/>'
+          : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/>';
+      }
+
+      function setAccent(name) {
+        const color = accents[name] || accents.blue;
+
+        root.style.setProperty("--accent", color);
+
+        try {
+          localStorage.setItem("jd-accent", name);
+        } catch (error) {
+          // Storage may be disabled.
+        }
+
+        document.querySelectorAll(".swatch").forEach(button => {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.accent === name)
+          );
+        });
+      }
+
+      // Restore saved appearance settings.
+      try {
+        const savedTheme = localStorage.getItem("jd-theme");
+        setTheme(savedTheme === "dark" ? "dark" : "light");
+
+        const savedAccent = localStorage.getItem("jd-accent");
+
+        setAccent(
+          Object.hasOwn(accents, savedAccent) ? savedAccent : "blue"
+        );
+      } catch (error) {
+        setTheme("light");
+        setAccent("blue");
+      }
+
+      // Dark / light mode.
+      themeToggle.addEventListener("click", () => {
+        setTheme(
+          root.dataset.theme === "dark" ? "light" : "dark"
+        );
+      });
+
+      // Accent color buttons.
+      document.querySelectorAll(".swatch").forEach(button => {
+        button.addEventListener("click", () => {
+          setAccent(button.dataset.accent);
+        });
+      });
+
+      // Interactive skills.
+      const skillButtons = [
+        ...document.querySelectorAll(".skill")
+      ];
+
+      const skillDetail = document.getElementById("skill-detail");
+
+      function showSkill(button) {
+        const isOpen =
+          button.getAttribute("aria-expanded") === "true";
+
+        skillButtons.forEach(item => {
+          item.setAttribute("aria-expanded", "false");
+        });
+
+        if (isOpen) {
+          skillDetail.classList.remove("visible");
+          skillDetail.textContent = "";
+          return;
+        }
+
+        button.setAttribute("aria-expanded", "true");
+
+        skillDetail.innerHTML = skillInfo[button.dataset.skill];
+
+        skillDetail.classList.add("visible");
+      }
+
+      skillButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          showSkill(button);
+        });
+
+        button.addEventListener("focus", () => {
+          if (window.matchMedia("(hover: hover)").matches) {
+            showSkill(button);
+          }
+        });
+
+        button.addEventListener("mouseenter", () => {
+          if (
+            window.matchMedia("(hover: hover)").matches &&
+            button.getAttribute("aria-expanded") !== "true"
+          ) {
+            showSkill(button);
+          }
+        });
+      });
+
+      // Featured project expand / collapse.
+      const projectToggle =
+        document.getElementById("projectToggle");
+
+      const projectPanel =
+        document.getElementById("projectPanel");
+
+      projectToggle.addEventListener("click", () => {
+        const open =
+          projectToggle.getAttribute("aria-expanded") !== "true";
+
+        projectToggle.setAttribute(
+          "aria-expanded",
+          String(open)
+        );
+
+        projectPanel.hidden = !open;
+
+        projectPanel.classList.toggle("open", open);
+
+        projectToggle.querySelector("span").textContent =
+          open ? "Hide Featured Project" : "View Featured Project";
+      });
+
+      // Copy email address.
+      document.getElementById("copyEmail")
+        .addEventListener("click", async event => {
+          const button = event.currentTarget;
+          const original = "Copy Email";
+
+          try {
+            if (!navigator.clipboard || !window.isSecureContext) {
+              throw new Error("Clipboard API unavailable");
+            }
+
+            await navigator.clipboard.writeText(
+              "jyothsnadarla1@gmail.com"
+            );
+
+            button.firstChild.textContent = "Copied! ";
+
+            showToast("Email address copied");
+
+            window.setTimeout(() => {
+              button.firstChild.textContent = original + " ";
+            }, 1800);
+
+          } catch (error) {
+            showToast(
+              "Copy unavailable here — email: jyothsnadarla1@gmail.com"
+            );
+          }
+        });
+
+      // LinkedIn QR popup.
+      const qrDialog = document.getElementById("qrDialog");
+      const openQr = document.getElementById("openQr");
+      const closeQr = document.getElementById("closeQr");
+
+      openQr.addEventListener("click", () => {
+        if (typeof qrDialog.showModal === "function") {
+          qrDialog.showModal();
+        } else {
+          showToast("Open the LinkedIn link below to view the profile.");
+        }
+      });
+
+      closeQr.addEventListener("click", () => {
+        qrDialog.close();
+      });
+
+      qrDialog.addEventListener("click", event => {
+        if (event.target === qrDialog) {
+          qrDialog.close();
+        }
+      });
+
+      // Download contact as a vCard file.
+      document.getElementById("downloadVcard")
+        .addEventListener("click", () => {
+
+          const vcard = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "N:Darla;Jyothsna;;;",
+            "FN:Jyothsna Darla",
+            "EMAIL;TYPE=INTERNET:jyothsnadarla1@gmail.com",
+            "ADR;TYPE=WORK:;;Bengaluru;;;;India",
+            "TITLE:Aspiring Software Engineer",
+            "END:VCARD"
+          ].join("\r\n");
+
+          const blob = new Blob(
+            [vcard],
+            { type: "text/vcard;charset=utf-8" }
+          );
+
+          const url = URL.createObjectURL(blob);
+
+          const link = document.createElement("a");
+
+          link.href = url;
+          link.download = "Jyothsna-Darla.vcf";
+
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          URL.revokeObjectURL(url);
+
+          showToast("Contact file downloaded");
+        });
+
+    })();
+  </script>
+</body>
+</html>
